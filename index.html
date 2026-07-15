@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App – Open‑Meteo</title>
+    <meta name="description" content="Responsive weather web app using Open‑Meteo API. Features include current weather, 5‑day forecast, dark/light mode, GPS location, favorites, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">🌤️ WeatherApp</div>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+    </nav>
+
+    <main>
+        <!-- Search Section -->
+        <section class="search">
+            <input type="text" id="cityInput" placeholder="Enter city…" />
+            <button id="searchBtn">Search</button>
+            <button id="locBtn" title="Use current location">📍</button>
+        </section>
+
+        <!-- Loading Spinner (hidden by default) -->
+        <div id="loader" class="loader hidden"></div>
+
+        <!-- Current Weather Card -->
+        <section class="weather-card" id="weatherCard" hidden>
+            <h2 id="cityName"></h2>
+            <p id="dateTime" class="date-time"></p>
+            <div class="temp">
+                <img id="weatherIcon" src="" alt="weather icon" />
+                <span id="temperature"></span>
+                <button id="unitToggle" class="unit-toggle" title="Switch °C / °F">°C</button>
+            </div>
+            <p id="description"></p>
+            <p class="details" id="details"></p>
+            <button id="favBtn" class="fav-btn" title="Save to favorites">❤️</button>
+        </section>
+
+        <!-- 5‑Day Forecast Container -->
+        <section class="forecast" id="forecastContainer" hidden>
+            <h3>5‑Day Forecast</h3>
+            <div class="forecast-grid" id="forecastGrid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open‑Meteo</a></p>
+    </footer>
+
+    <script src="utils.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
